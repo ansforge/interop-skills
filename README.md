@@ -54,3 +54,7 @@ Un cas d'usage non couvert par un IG existant ? Avant de concevoir une solution 
 Une spec référencée ici pose un problème concret (ambiguïté, question d'implémentation, suggestion) ? Les retours sont les bienvenus via les **issues GitHub du repo concerné** (ex. `github.com/ansforge/<repo>/issues`).
 
 Pour proposer une amélioration de ces skills eux-mêmes, ouvrez une issue ou une PR sur ce dépôt.
+
+## Licence
+
+Ce dépôt est distribué sous licence Apache 2.0 — voir le fichier [LICENSE](LICENSE).

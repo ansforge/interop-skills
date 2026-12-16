@@ -7,7 +7,17 @@
     "name": "ANS - Agence du Numérique en Santé",
     "url": "https://esante.gouv.fr"
   },
+  "license": "Apache-2.0",
   "homepage": "https://github.com/ansforge/interop-skills",
   "repository": "https://github.com/ansforge/interop-skills",
-  "keywords": ["fhir", "france", "sante", "interoperabilite", "ans", "cisis", "ehds", "api"]
+  "keywords": [
+    "fhir",
+    "france",
+    "sante",
+    "interoperabilite",
+    "ans",
+    "cisis",
+    "ehds",
+    "api"
+  ]
 }

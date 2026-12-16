@@ -54,3 +54,7 @@ A use case not covered by an existing IG? Before designing an ad hoc solution, w
 A spec referenced here has a concrete problem (ambiguity, implementation question, suggestion)? Feedback is welcome via the **GitHub issues of the relevant repo** (e.g. `github.com/ansforge/<repo>/issues`).
 
 To suggest an improvement to these skills themselves, open an issue or a PR on this repository.
+
+## License
+
+This repository is distributed under the Apache License 2.0 — see the [LICENSE](LICENSE) file.
