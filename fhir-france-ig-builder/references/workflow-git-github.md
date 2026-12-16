@@ -5,6 +5,7 @@
 - **Ne jamais éditer directement sur `main`** : créer une branche dédiée et une PR pour chaque changement, sauf instruction contraire explicite de l'utilisateur.
 - **Toujours confirmer avec l'utilisateur la branche cible et le dépôt exact** (organisation + nom de repo) avant de démarrer une opération Git (création de branche, push, PR) — ne jamais supposer `main` ou un repo par défaut.
 - **Éviter les grosses PRs pour faciliter la relecture** : viser **10 à 20 fichiers modifiés maximum** par PR. Au-delà, mieux vaut découper en plusieurs PRs, chacune sur un sujet cohérent (par exemple un profil et ses exemples, une terminologie, un correctif transverse), plutôt qu'une PR unique difficile à relire.
+  - **Exception : les modifications mécaniques répétitives** (renommage de fichiers, remplacement de texte identique partout, changement de convention appliqué à tous les artefacts). Là, ne pas multiplier les PRs (pas 50 PRs pour modifier 10 fichiers à chaque fois) : une seule PR dépasse légitimement la limite, car la relecture reste rapide. Indiquer dans la description qu'il s'agit d'un changement mécanique, et si possible la commande ou la règle de remplacement utilisée.
 
 ## Template de Pull Request (ANS)
 
@@ -44,6 +45,6 @@ Le site de l'IG se déploie via GitHub Pages après un push — l'URL suit le fo
 
 - [ ] Le travail se fait sur une branche dédiée, jamais directement sur `main`.
 - [ ] La branche cible et le dépôt ont été confirmés avec l'utilisateur avant toute opération Git.
-- [ ] La PR reste de taille relisable (10 à 20 fichiers max) ; sinon elle est découpée en plusieurs PRs.
+- [ ] La PR reste de taille relisable (10 à 20 fichiers max) ; sinon elle est découpée en plusieurs PRs, sauf modification mécanique répétitive (renommage, remplacement de texte partout), qui reste dans une seule PR.
 - [ ] La description de la PR suit le template du repo cible (`.github/pull_request_template.md` en priorité, sinon le template standard ci-dessus).
 - [ ] Le déploiement GitHub Pages est terminé avant toute lecture de `qa.html`.

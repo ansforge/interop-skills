@@ -50,7 +50,7 @@ Full details and the exact ANS PR template: `references/workflow-git-github.md`.
 
 - Never edit directly on `main`: create a dedicated branch + a PR for each change, unless the user explicitly says otherwise.
 - Always confirm the target branch and exact repository with the user before starting any Git operation (branching, push, PR).
-- Avoid large PRs: aim for 10 to 20 changed files at most, otherwise split into several thematic PRs to make review easier.
+- Avoid large PRs: aim for 10 to 20 changed files at most, otherwise split into several thematic PRs to make review easier. Exception: a repetitive mechanical change (renaming files, replacing text everywhere) stays in a single PR, even beyond the limit, because review is quick.
 - Before creating a PR on an ANS repo, read the target repo's `.github/pull_request_template.md` and prioritize it if it differs from the standard template reproduced in `references/workflow-git-github.md`.
 - After a push, wait for the GitHub Pages deployment to finish before reading `qa.html`.
 
