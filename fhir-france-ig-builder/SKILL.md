@@ -33,6 +33,7 @@ Détails complets, conventions de nommage par type d'artefact et source faisant 
 - Avant de créer un nouveau `Profile`, vérifier si un profil existant (FR Core, guide référentiel ANS...) couvre déjà le besoin et en hériter : voir le skill `fhir-france-implementer` et son fichier `references/catalogue-igs.md` (pas dupliqué ici).
 - Tous les alias dans un unique `aliases.fsh` — ne pas en définir ailleurs.
 - Avant de créer un CodeSystem ou un code local, chercher dans les terminologies internationales (SNOMED CT, LOINC...) et les terminologies françaises existantes : un code local remplacé ensuite par un code standard est un changement incompatible pour tous les émetteurs.
+- **N'invente jamais l'URL canonique d'un ValueSet ou d'un CodeSystem** : la retrouver dans l'IG Terminologies (<https://interop.esante.gouv.fr/terminologies/>), <https://terminology.hl7.org/en/>, <https://tx.fhir.org/> ou la recherche plein texte du SMT (<https://smt.esante.gouv.fr/fhir>). Si rien n'existe, le dire clairement à la personne qui a fait la demande (détail : `references/conventions-fsh.md`).
 - Binding de terminologie par défaut : le binding principal (extensible/required) ; réserver les bindings additionnels aux ValueSets alternatifs.
 - Conventions `TRE_`/`JDV_`/`ASS_` pour les terminologies : voir `fhir-france-implementer/references/terminologies.md` (pas dupliqué ici).
 - **Après toute modification d'un `.fsh` ou de `sushi-config.yaml`, lancer `sushi .` et corriger toutes les erreurs avant de committer ou pousser.**
