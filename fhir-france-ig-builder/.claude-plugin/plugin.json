@@ -7,7 +7,16 @@
     "name": "ANS - Agence du Numérique en Santé",
     "url": "https://esante.gouv.fr"
   },
+  "license": "Apache-2.0",
   "homepage": "https://github.com/ansforge/interop-skills",
   "repository": "https://github.com/ansforge/interop-skills",
-  "keywords": ["fhir", "fsh", "sushi", "ig-publisher", "ans", "france", "api"]
+  "keywords": [
+    "fhir",
+    "fsh",
+    "sushi",
+    "ig-publisher",
+    "ans",
+    "france",
+    "api"
+  ]
 }
