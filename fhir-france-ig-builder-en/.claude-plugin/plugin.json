@@ -1,7 +1,7 @@
 {
   "name": "fhir-france-ig-builder-en",
   "displayName": "FHIR France IG Builder (EN)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Guide for French FHIR IG authors/editors: starting an IG, FSH/SUSHI conventions, Git/GitHub workflow, release preparation",
   "author": {
     "name": "ANS - Agence du Numérique en Santé",

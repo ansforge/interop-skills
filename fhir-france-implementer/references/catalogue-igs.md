@@ -96,6 +96,6 @@ Org GitHub : `Interop-Sante`.
 
 ## TODO de vérification
 
-- [ ] Vérifier si un IG FHIR français a depuis été créé pour la "lettre de sortie d'hospitalisation" ou le "compte-rendu d'imagerie médicale et images médicales" (2 des 6 documents EHDS, pas encore créés à la date de MAJ — voir table ci-dessus). Vérifier précisément pour le cas d'usage visé (ex. le cas d'usage EHDS) — un IG français portant un nom similaire peut déjà exister sans couvrir ce périmètre précis (échange transfrontalier européen), et inversement.
+- [ ] Vérifier s'il existe désormais un IG qui traite la "lettre de sortie d'hospitalisation" ou le "compte-rendu d'imagerie médicale et images médicales" (2 des 6 documents EHDS, pas encore créés à la date de MAJ — voir table ci-dessus) : d'abord au niveau national (IG français), sinon au niveau européen.
 - [ ] Confirmer si `interop-ig-document-cr-bio` est nativement FHIR ou encore porté en CDA.
 - [ ] Revérifier tous les statuts/versions listés ci-dessus contre <https://interop.esante.gouv.fr/ig/fhir/>.

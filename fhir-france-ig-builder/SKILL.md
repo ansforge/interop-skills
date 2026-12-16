@@ -1,6 +1,6 @@
 ---
 name: fhir-france-ig-builder
-description: "Guide les auteurs/éditeurs d'Implementation Guide (IG) FHIR français dans la rédaction et la publication d'un IG — démarrer un nouvel IG à partir du repo modèle ANS, conventions FSH/SUSHI (nommage, alias, bindings), workflow Git/GitHub (branche + PR, template ANS), préparation d'une release (correspondance statut CI-SIS ↔ sushi-config.yaml/publication-request.json, change-log, milestones). Ne couvre pas la consommation de ressources FHIR déjà publiées (quelle version FHIR utiliser, quels IGs existent, terminologies, gouvernance CI-SIS) — voir le skill `fhir-france-implementer` pour ça. Utilise ce skill proactivement dès qu'un utilisateur rédige ou publie un IG FHIR français — crée un nouveau profil/extension/exemple FSH, configure un sushi-config.yaml, prépare une release, ou ouvre une PR sur un repo ansforge/Interop-Sante."
+description: "Guide les auteurs/éditeurs d'Implementation Guide (IG) FHIR français dans la rédaction et la publication d'un IG — démarrer un nouvel IG à partir du repo modèle ANS, conventions FSH/SUSHI (nommage, alias, bindings), workflow Git/GitHub (branche + PR, template ANS), préparation d'une release (correspondance statut CI-SIS ↔ sushi-config.yaml/publication-request.json, change-log, milestones). Ne couvre pas la consommation de ressources FHIR déjà publiées (quelle version FHIR utiliser, quels IGs existent, terminologies, gouvernance CI-SIS) — voir le skill `fhir-france-implementer` pour ça. Utilise ce skill proactivement dès qu'un utilisateur rédige ou publie un IG FHIR français — crée un nouveau profil/extension/exemple FSH, configure un sushi-config.yaml, prépare une release, ou ouvre une PR sur un repo d'IG des organisations GitHub `ansforge` ou `Interop-Sante`."
 ---
 
 # Rédiger et publier un IG FHIR français
@@ -38,7 +38,7 @@ Détails complets, conventions de nommage par type d'artefact et source faisant 
 - Conventions `TRE_`/`JDV_`/`ASS_` pour les terminologies : voir `fhir-france-implementer/references/terminologies.md` (pas dupliqué ici).
 - **Après toute modification d'un `.fsh` ou de `sushi-config.yaml`, lancer `sushi .` et corriger toutes les erreurs avant de committer ou pousser.**
 
-Erreurs de modélisation qui passent le build - répétition de la base, force de binding, références, exemples, documentation, `ignoreWarnings.txt` : `references/qualite-modelisation.md`.
+Erreurs de modélisation qui passent le build (répétition de la base, force de binding, références, exemples, documentation, `ignoreWarnings.txt`) — détails : `references/qualite-modelisation.md`. En résumé :
 
 - Contraindre les références au profil FR Core ou ANS de la cible quand il existe, pas à la ressource de base.
 - Chaque profil a un exemple qu'un clinicien reconnaîtrait, avec `meta.profile`.
