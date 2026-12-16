@@ -8,9 +8,9 @@ To run during a periodic review of this skill — not on every user question, wh
 
 - [ ] Compare <https://interop.esante.gouv.fr/ig/fhir/> (or the machine-readable feed <https://interop.esante.gouv.fr/ig/fhir/package-feed.xml>) against `references/catalogue-igs.md`
 - [ ] Check the latest tag of `Interop-Sante/hl7.fhir.fr.core`
-- [ ] Check whether the EHDS has changed its position on the FHIR version to use (currently R4) — this is the signal that matters, not standalone monitoring of an ANS R6 consultation
+- [ ] Check whether the EHDS has changed its position on the FHIR version to use (currently R4) — this is the signal that takes precedence, and the one the ANS will follow
 - [ ] Check the NOS version number
-- [ ] Check whether a French FHIR IG has since been created for the "hospital discharge letter" or "medical imaging report" (2 of the 6 EHDS documents, not yet created as of the last update) — verify precisely for the targeted use case (e.g. the EHDS use case), as a similarly named IG may already exist without covering this particular scope
+- [ ] Check whether an IG now exists that covers the "hospital discharge letter" or "medical imaging report" (2 of the 6 EHDS documents, not yet created as of the last update): first at national level (French IG), otherwise at European level
 - [ ] Revisit the "Known areas of uncertainty" section below and try to resolve each point
 - [ ] Update the date at the top of `SKILL.md` once the check is done, even if nothing changed — this tells a future reader the content remains reliable
 

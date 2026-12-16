@@ -8,9 +8,9 @@ Contenu à l'usage des **mainteneurs** (revue périodique), volontairement sorti
 
 - [ ] Comparer <https://interop.esante.gouv.fr/ig/fhir/> (ou le flux machine-lisible <https://interop.esante.gouv.fr/ig/fhir/package-feed.xml>) à `references/catalogue-igs.md`
 - [ ] Vérifier le dernier tag de `Interop-Sante/hl7.fhir.fr.core`
-- [ ] Vérifier si l'EHDS a changé sa position sur la version FHIR à utiliser (R4 actuellement) — c'est le signal qui prime, pas une veille isolée sur une concertation R6 de l'ANS
+- [ ] Vérifier si l'EHDS a changé sa position sur la version FHIR à utiliser (R4 actuellement) — c'est le signal qui prime, et celui que suivra l'ANS
 - [ ] Vérifier le numéro de version NOS
-- [ ] Vérifier si un IG FHIR français a depuis été créé pour la "lettre de sortie d'hospitalisation" ou le "compte-rendu d'imagerie médicale" (2 des 6 documents EHDS, pas encore créés à la date de MAJ) — en vérifiant précisément pour le cas d'usage visé (ex. le cas d'usage EHDS), un IG au nom similaire pouvant déjà exister sans couvrir ce périmètre
+- [ ] Vérifier s'il existe désormais un IG qui traite la "lettre de sortie d'hospitalisation" ou le "compte-rendu d'imagerie médicale" (2 des 6 documents EHDS, pas encore créés à la date de MAJ) : d'abord au niveau national (IG français), sinon au niveau européen
 - [ ] Revisiter la section "Zones d'incertitude" ci-dessous et tenter de lever chaque point
 - [ ] Mettre à jour la date en tête de `SKILL.md` une fois la vérification faite, même si rien n'a changé — cela indique à un futur lecteur que le contenu reste fiable
 

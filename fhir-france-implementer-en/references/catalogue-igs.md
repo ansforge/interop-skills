@@ -96,6 +96,6 @@ GitHub org: `Interop-Sante`.
 
 ## Verification TODO
 
-- [ ] Check whether a French FHIR IG has since been created for the "hospital discharge letter" or "medical imaging report and medical images" (2 of the 6 EHDS documents, not yet created as of last update — see table above). Verify precisely for the targeted use case (e.g. the EHDS use case) — a similarly named French IG may already exist without covering this specific scope (cross-border European exchange), and vice versa.
+- [ ] Check whether an IG now exists that covers the "hospital discharge letter" or "medical imaging report and medical images" (2 of the 6 EHDS documents, not yet created as of last update — see table above): first at national level (French IG), otherwise at European level.
 - [ ] Confirm whether `interop-ig-document-cr-bio` is natively FHIR or still carried in CDA.
 - [ ] Recheck all statuses/versions listed above against <https://interop.esante.gouv.fr/ig/fhir/>.
