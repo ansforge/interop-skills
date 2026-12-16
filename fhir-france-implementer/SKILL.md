@@ -26,17 +26,9 @@ Ce skill s'adresse aux **développeurs qui implémentent ou produisent des resso
 2. **Décision R4 vs R5/R6** — confirmée et sourcée (voir section 1 ci-dessous et `references/versions-fhir.md`). Le signal à surveiller est la position de l'EHDS, pas une concertation R6 ANS isolée.
 3. **Version des terminologies NOS** — <https://interop.esante.gouv.fr/terminologies>
 
-## Checklist de rafraîchissement
+## Revue périodique et zones d'incertitude
 
-À exécuter lors d'une revue périodique de ce skill — pas à chaque question posée par un utilisateur, ce qui annulerait l'intérêt du skill (répondre vite sans recherche web systématique) :
-
-- [ ] Comparer <https://interop.esante.gouv.fr/ig/fhir/> (ou le flux machine-lisible <https://interop.esante.gouv.fr/ig/fhir/package-feed.xml>) à `references/catalogue-igs.md`
-- [ ] Vérifier le dernier tag de `Interop-Sante/hl7.fhir.fr.core`
-- [ ] Vérifier si l'EHDS a changé sa position sur la version FHIR à utiliser (R4 actuellement) — c'est le signal qui prime, pas une veille isolée sur une concertation R6 de l'ANS
-- [ ] Vérifier le numéro de version NOS
-- [ ] Vérifier si un IG FHIR français a depuis été créé pour la "lettre de sortie d'hospitalisation" ou le "compte-rendu d'imagerie médicale" (2 des 6 documents EHDS, pas encore créés à la date de MAJ) — en vérifiant précisément pour le cas d'usage visé (ex. le cas d'usage EHDS), un IG au nom similaire pouvant déjà exister sans couvrir ce périmètre
-- [ ] Revisiter la section "Zones d'incertitude" plus bas et tenter de lever chaque point
-- [ ] Mettre à jour la date en tête de ce fichier une fois la vérification faite, même si rien n'a changé — cela indique à un futur lecteur que le contenu reste fiable
+La checklist de rafraîchissement, les zones d'incertitude connues et la procédure de mise à jour sont dans `references/maintenance.md` (à l'usage des mainteneurs). Si une question touche directement un point listé comme incertain dans ce fichier, le signaler comme non confirmé.
 
 ## 1. Quelle version FHIR utiliser en France
 
@@ -85,16 +77,6 @@ Avant de considérer une ressource FHIR (exemple, instance de test, donnée prod
   `java -jar validator_cli.jar <resource.json> -ig <package>#<version> -profile <url-du-profil>`
   Doc : <https://confluence.hl7.org/display/FHIR/Using+the+FHIR+Validator>
 
-## 6. Zones d'incertitude connues (à vérifier, pas des faits établis)
-
-Cette liste s'adresse à qui met à jour ce skill (revue périodique), pas à chaque utilisation ponctuelle : pour répondre à une question FHIR, tu peux t'appuyer sur le contenu de ce skill tel quel, mais signale ces points précis comme non confirmés si la question les touche directement.
-
-Aucune incertitude factuelle majeure n'est connue à la date de MAJ (les points précédemment ouverts — décision R4/R5, trajectoire du VSM, IG cancérologie, documents EHDS — ont été levés et sourcés). Il reste des TODO de vérification **routinière** (pas des doutes factuels) dans chaque fichier de référence — ex. statut FHIR natif vs CDA de `interop-ig-document-cr-bio` (`catalogue-igs.md`), numéro de version NOS exact (`terminologies.md`) : à recontrôler lors de la revue périodique, voir la checklist en tête de ce fichier. Si tu identifies une vraie incertitude factuelle en répondant à une question, ajoute-la ici plutôt que de la laisser non documentée.
-
-## 7. Comment mettre à jour ce skill
-
-Suis la checklist de rafraîchissement en tête de ce fichier. Même si aucune information n'a changé, mets à jour la date en tête : cela indique à un futur lecteur (humain ou agent) que le contenu a été vérifié récemment et reste fiable tel quel.
-
-## 8. Retours sur les specs
+## 6. Retours sur les specs
 
 Si une spec citée ici pose problème (ambiguïté, question d'implémentation, suggestion d'amélioration), les retours sont très appréciés via les **issues GitHub du repo concerné** (ex. `github.com/ansforge/<repo>/issues` ou `github.com/Interop-Sante/<repo>/issues`) — encourage l'utilisateur à les utiliser plutôt que de contourner la spec en silence : c'est ce qui fait progresser l'écosystème.

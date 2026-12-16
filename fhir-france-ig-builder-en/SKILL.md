@@ -1,6 +1,6 @@
 ---
 name: fhir-france-ig-builder-en
-description: "Guides authors/editors of French FHIR Implementation Guides (IG) through writing and publishing an IG — starting a new IG from the right skeleton repo (HL7 or ANS), FSH/SUSHI conventions (naming, aliases, bindings), Git/GitHub workflow (branch + PR, ANS template), release preparation (CI-SIS status ↔ sushi-config.yaml/publication-request.json mapping, change-log, milestones). Does not cover consuming already-published FHIR resources (which FHIR version to use, which IGs exist, terminologies, CI-SIS governance) — see the `fhir-france-implementer-en` skill for that. Use this skill proactively whenever a user writes or publishes a French FHIR IG — creates a new FSH profile/extension/example, configures a sushi-config.yaml, prepares a release, or opens a PR on an ansforge/Interop-Sante repo."
+description: "Guides authors/editors of French FHIR Implementation Guides (IG) through writing and publishing an IG — starting a new IG from the right skeleton repo (HL7 or ANS), FSH/SUSHI conventions (naming, aliases, bindings), Git/GitHub workflow (branch + PR, ANS template), release preparation (CI-SIS status ↔ sushi-config.yaml/publication-request.json mapping, change-log, milestones). Does not cover consuming already-published FHIR resources (which FHIR version to use, which IGs exist, terminologies, CI-SIS governance) — see the `fhir-france-implementer-en` skill for that. Use this skill proactively whenever a user writes or publishes a French FHIR IG — creates a new FSH profile/extension/example, configures a sushi-config.yaml, prepares a release, or opens a PR on an IG repo of the `ansforge` or `Interop-Sante` GitHub organizations."
 ---
 
 # Writing and publishing a French FHIR IG
@@ -38,7 +38,7 @@ Full details, naming conventions by artifact type, and authoritative source: `re
 - `TRE_`/`JDV_`/`ASS_` terminology naming conventions: see `fhir-france-implementer-en/references/terminologies.md` (not duplicated here).
 - **After any change to a `.fsh` file or `sushi-config.yaml`, run `sushi .` and fix all errors before committing or pushing.**
 
-Modelling mistakes that pass the build - restating the base, binding strength, references, examples, documentation, `ignoreWarnings.txt`: `references/qualite-modelisation.md`.
+Modelling mistakes that pass the build (restating the base, binding strength, references, examples, documentation, `ignoreWarnings.txt`) — details: `references/qualite-modelisation.md`. In short:
 
 - Constrain references to the FR Core or ANS profile of the target where one exists, not to the base resource.
 - Every profile has an example that a clinician would recognise, with `meta.profile`.
