@@ -33,6 +33,7 @@ Détails complets, conventions de nommage par type d'artefact et source faisant 
 - Avant de créer un nouveau `Profile`, vérifier si un profil existant (FR Core, guide référentiel ANS...) couvre déjà le besoin et en hériter : voir le skill `fhir-france-implementer` et son fichier `references/catalogue-igs.md` (pas dupliqué ici).
 - Tous les alias dans un unique `aliases.fsh` — ne pas en définir ailleurs.
 - Avant de créer un CodeSystem ou un code local, chercher dans les terminologies internationales (SNOMED CT, LOINC...) et les terminologies françaises existantes : un code local remplacé ensuite par un code standard est un changement incompatible pour tous les émetteurs.
+- **N'invente jamais d'URL canonique** (VS, CS, SD, ConceptMap, NamingSystem...) : la retrouver dans la source (IG Terminologies, terminology.hl7.org, tx.fhir.org, FTS (FHIR Terminology Service) du SMT pour les terminologies ; FR Core, IGs ANS, packages2.fhir.org/xig pour les profils et extensions), ou la déduire de `canonical` + `Id` pour un artefact de l'IG. Si rien n'existe, le dire clairement à la personne qui a fait la demande (détail : `references/conventions-fsh.md`).
 - Binding de terminologie par défaut : le binding principal (extensible/required) ; réserver les bindings additionnels aux ValueSets alternatifs.
 - Conventions `TRE_`/`JDV_`/`ASS_` pour les terminologies : voir `fhir-france-implementer/references/terminologies.md` (pas dupliqué ici).
 - **Après toute modification d'un `.fsh` ou de `sushi-config.yaml`, lancer `sushi .` et corriger toutes les erreurs avant de committer ou pousser.**
@@ -49,6 +50,7 @@ Détails complets et template de PR ANS exact : `references/workflow-git-github.
 
 - Ne jamais éditer directement sur `main` : créer une branche dédiée + une PR pour chaque changement, sauf instruction contraire explicite.
 - Toujours confirmer avec l'utilisateur la branche cible et le dépôt exact avant toute opération Git (branching, push, PR).
+- Éviter les grosses PRs : viser 10 à 20 fichiers modifiés maximum, sinon découper en plusieurs PRs thématiques pour faciliter la relecture.
 - Avant de créer une PR sur un repo ANS, lire `.github/pull_request_template.md` du repo cible et lui donner la priorité s'il diffère du template standard reproduit dans `references/workflow-git-github.md`.
 - Après un push, attendre la fin du déploiement GitHub Pages avant de lire `qa.html`.
 

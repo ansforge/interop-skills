@@ -36,6 +36,16 @@ All FSH aliases must be centralized in a **single `aliases.fsh` file** — do no
 - A ValueSet or CodeSystem that no binding, ValueSet or ConceptMap uses is dead weight: bind it or remove it.
 - Naming conventions for the terminologies themselves (`TRE_`, `JDV_`, `ASS_`) and reference servers (SMT, IG Terminologies): see `fhir-france-implementer-en/references/terminologies.md` — do not duplicate these conventions here, this skill only covers FSH writing.
 
+## Never invent a canonical URL
+
+A canonical URL written from memory or "plausible" does not resolve, breaks validation and spreads to implementers. This applies to **every referenced artifact**: ValueSet (`VS`), CodeSystem (`CS`), StructureDefinition (`SD`: profile, extension, logical model), ConceptMap, NamingSystem, SearchParameter, CapabilityStatement, etc.
+
+- **Artifact from another IG or source**: find the existing artifact and copy its exact `url` from the source.
+  - Terminologies (VS, CS, ConceptMap): IG Terminologies <https://interop.esante.gouv.fr/terminologies/>; international HL7 registry <https://terminology.hl7.org/en/>; international FHIR terminology server <https://tx.fhir.org/>; FTS (FHIR Terminology Service) of the SMT <https://smt.esante.gouv.fr/fhir>.
+  - Profiles and extensions (SD): FR Core and the ANS IGs (see `fhir-france-implementer-en/references/catalogue-igs.md`), standard extensions <https://hl7.org/fhir/extensions/>, <https://packages2.fhir.org/xig>. Open the artifact's page in the published IG or the package; do not derive the URL from the profile name.
+- **Artifact of the IG being written**: do not hand-write it, derive it from `canonical` (`sushi-config.yaml`) and the `Id` (see "Consistency with `sushi-config.yaml`").
+- **If the artifact is not found, say so clearly to the person who wrote the prompt**: list the sources checked, state that nothing was found, and let them choose (another artifact, a new one in the IG under its own canonical, or a local code for a terminology). Do not invent a URL to fill the gap, and do not silently create an artifact.
+
 ## Consistency with `sushi-config.yaml`
 
 - Canonical URLs used in FSH files must match the `canonical` value of `sushi-config.yaml`.
@@ -54,5 +64,6 @@ All FSH aliases must be centralized in a **single `aliases.fsh` file** — do no
 - [ ] No residual placeholder (`xxx`, `TODO`, `TBD`, `FIXME`, `à compléter`, `<insert`, `placeholder`).
 - [ ] No hand-written `^url`, except on artifacts that deliberately live under another canonical.
 - [ ] Every new ValueSet and CodeSystem is used by a binding, a ValueSet or a ConceptMap.
+- [ ] Every referenced canonical URL (VS, CS, SD, ConceptMap...) was found in a source or derived from `canonical` + `Id`, none is invented; if none exists, the person who made the request was told.
 - [ ] Every change to an artifact already published was checked against `references/changements-incompatibles.md`.
 - [ ] `sushi .` runs without error.

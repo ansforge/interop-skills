@@ -4,6 +4,7 @@
 
 - **Never edit directly on `main`**: create a dedicated branch and a PR for each change, unless the user explicitly says otherwise.
 - **Always confirm the target branch and exact repository** (organization + repo name) with the user before starting a Git operation (branch creation, push, PR) — never assume `main` or a default repo.
+- **Avoid large PRs to make review easier**: aim for **10 to 20 changed files at most** per PR. Beyond that, split into several PRs, each on a coherent topic (for example a profile and its examples, a terminology, a cross-cutting fix), rather than one PR that is hard to review.
 
 ## Pull Request template (ANS)
 
@@ -43,5 +44,6 @@ The IG site deploys via GitHub Pages after a push — the URL follows the format
 
 - [ ] The work is done on a dedicated branch, never directly on `main`.
 - [ ] The target branch and repository were confirmed with the user before any Git operation.
+- [ ] The PR stays reviewable in size (10 to 20 files max); otherwise it is split into several PRs.
 - [ ] The PR description follows the target repo's template (`.github/pull_request_template.md` as priority, otherwise the standard template above).
 - [ ] The GitHub Pages deployment is finished before any reading of `qa.html`.
