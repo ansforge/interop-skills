@@ -33,14 +33,18 @@ Tous les alias FSH doivent être centralisés dans un **unique fichier `aliases.
 - Les bindings additionnels (`additional binding`) sont réservés aux ValueSets alternatifs — ne pas les utiliser comme binding par défaut.
 - Choisir la force selon ce que les émetteurs peuvent réellement fournir : `required` uniquement pour une liste fermée que tous les émetteurs peuvent utiliser. La renforcer après publication est un changement incompatible (`references/changements-incompatibles.md`).
 - Avant de créer un CodeSystem ou un code local, chercher dans les terminologies internationales (SNOMED CT, LOINC...) et les terminologies françaises existantes.
-- **Ne jamais inventer l'URL canonique d'un ValueSet ou d'un CodeSystem.** Une URL écrite de mémoire ou « plausible » (`http://terminology.hl7.org/CodeSystem/...`, `https://mos.esante.gouv.fr/NOS/...`) ne résout pas et casse la validation. Avant de lier un ValueSet ou d'utiliser un système de codes, retrouver l'artefact existant et recopier son `url` exacte depuis la source, dans cet ordre :
-  1. IG Terminologies : <https://interop.esante.gouv.fr/terminologies/> ;
-  2. registre HL7 international : <https://terminology.hl7.org/en/> ;
-  3. serveur de terminologie FHIR international : <https://tx.fhir.org/> ;
-  4. recherche plein texte (FTS) du SMT : <https://smt.esante.gouv.fr/fhir>.
-- **Si aucun ValueSet ou CodeSystem correspondant n'est trouvé, le dire clairement à la personne qui a formulé la demande** : lister les sources consultées, indiquer que rien n'a été trouvé, et lui laisser le choix (autre terminologie, création d'un artefact dans l'IG sous son propre canonical, ou code local). Ne pas inventer une URL pour combler le vide, ni en créer une silencieusement.
 - Un ValueSet ou un CodeSystem utilisé par aucun binding, ValueSet ou ConceptMap est inutile : le lier ou le supprimer.
 - Conventions de nommage des terminologies elles-mêmes (`TRE_`, `JDV_`, `ASS_`) et serveurs de référence (SMT, IG Terminologies) : voir `fhir-france-implementer/references/terminologies.md` — ne pas dupliquer ces conventions ici, ce skill ne couvre que la rédaction FSH.
+
+## Ne jamais inventer une URL canonique
+
+Une URL canonique écrite de mémoire ou « plausible » ne résout pas, casse la validation et se propage chez les implémenteurs. Cela vaut pour **tout artefact** référencé : ValueSet (`VS`), CodeSystem (`CS`), StructureDefinition (`SD` : profil, extension, modèle logique), ConceptMap, NamingSystem, SearchParameter, CapabilityStatement, etc.
+
+- **Artefact d'un autre IG ou d'une autre source** : retrouver l'artefact existant et recopier son `url` exacte depuis la source.
+  - Terminologies (VS, CS, ConceptMap) : IG Terminologies <https://interop.esante.gouv.fr/terminologies/> ; registre HL7 international <https://terminology.hl7.org/en/> ; serveur de terminologie FHIR international <https://tx.fhir.org/> ; recherche plein texte (FTS) du SMT <https://smt.esante.gouv.fr/fhir>.
+  - Profils et extensions (SD) : FR Core et les IGs ANS (voir `fhir-france-implementer/references/catalogue-igs.md`), extensions standard <https://hl7.org/fhir/extensions/>, <https://packages2.fhir.org/xig>. Ouvrir la page de l'artefact dans l'IG publié ou le package, ne pas déduire l'URL du nom du profil.
+- **Artefact de l'IG en cours** : ne pas l'écrire à la main, la déduire de `canonical` (`sushi-config.yaml`) et de l'`Id` (voir « Cohérence avec `sushi-config.yaml` »).
+- **Si l'artefact n'est pas trouvé, le dire clairement à la personne qui a formulé la demande** : lister les sources consultées, indiquer que rien n'a été trouvé, et lui laisser le choix (autre artefact, création dans l'IG sous son propre canonical, ou code local pour une terminologie). Ne pas inventer une URL pour combler le vide, ni créer un artefact en silence.
 
 ## Cohérence avec `sushi-config.yaml`
 
@@ -60,6 +64,6 @@ Tous les alias FSH doivent être centralisés dans un **unique fichier `aliases.
 - [ ] Pas de placeholder résiduel (`xxx`, `TODO`, `TBD`, `FIXME`, `à compléter`, `<insérer`, `placeholder`).
 - [ ] Aucun `^url` écrit à la main, sauf pour les artefacts qui relèvent délibérément d'un autre canonical.
 - [ ] Chaque nouveau ValueSet et CodeSystem est utilisé par un binding, un ValueSet ou un ConceptMap.
-- [ ] Chaque URL canonique de ValueSet / CodeSystem référencée a été retrouvée dans une des sources ci-dessus, aucune n'est inventée ; en cas d'absence, la personne qui a fait la demande en a été informée.
+- [ ] Chaque URL canonique référencée (VS, CS, SD, ConceptMap...) a été retrouvée dans une source ou déduite de `canonical` + `Id`, aucune n'est inventée ; en cas d'absence, la personne qui a fait la demande en a été informée.
 - [ ] Chaque modification d'un artefact déjà publié a été vérifiée avec `references/changements-incompatibles.md`.
 - [ ] `sushi .` s'exécute sans erreur.
