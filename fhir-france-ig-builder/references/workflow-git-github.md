@@ -4,6 +4,7 @@
 
 - **Ne jamais éditer directement sur `main`** : créer une branche dédiée et une PR pour chaque changement, sauf instruction contraire explicite de l'utilisateur.
 - **Toujours confirmer avec l'utilisateur la branche cible et le dépôt exact** (organisation + nom de repo) avant de démarrer une opération Git (création de branche, push, PR) — ne jamais supposer `main` ou un repo par défaut.
+- **Éviter les grosses PRs pour faciliter la relecture** : viser **10 à 20 fichiers modifiés maximum** par PR. Au-delà, mieux vaut découper en plusieurs PRs, chacune sur un sujet cohérent (par exemple un profil et ses exemples, une terminologie, un correctif transverse), plutôt qu'une PR unique difficile à relire.
 
 ## Template de Pull Request (ANS)
 
@@ -43,5 +44,6 @@ Le site de l'IG se déploie via GitHub Pages après un push — l'URL suit le fo
 
 - [ ] Le travail se fait sur une branche dédiée, jamais directement sur `main`.
 - [ ] La branche cible et le dépôt ont été confirmés avec l'utilisateur avant toute opération Git.
+- [ ] La PR reste de taille relisable (10 à 20 fichiers max) ; sinon elle est découpée en plusieurs PRs.
 - [ ] La description de la PR suit le template du repo cible (`.github/pull_request_template.md` en priorité, sinon le template standard ci-dessus).
 - [ ] Le déploiement GitHub Pages est terminé avant toute lecture de `qa.html`.

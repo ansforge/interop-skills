@@ -50,6 +50,7 @@ Détails complets et template de PR ANS exact : `references/workflow-git-github.
 
 - Ne jamais éditer directement sur `main` : créer une branche dédiée + une PR pour chaque changement, sauf instruction contraire explicite.
 - Toujours confirmer avec l'utilisateur la branche cible et le dépôt exact avant toute opération Git (branching, push, PR).
+- Éviter les grosses PRs : viser 10 à 20 fichiers modifiés maximum, sinon découper en plusieurs PRs thématiques pour faciliter la relecture.
 - Avant de créer une PR sur un repo ANS, lire `.github/pull_request_template.md` du repo cible et lui donner la priorité s'il diffère du template standard reproduit dans `references/workflow-git-github.md`.
 - Après un push, attendre la fin du déploiement GitHub Pages avant de lire `qa.html`.
 
