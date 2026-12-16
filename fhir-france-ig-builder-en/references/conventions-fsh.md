@@ -34,7 +34,7 @@ All FSH aliases must be centralized in a **single `aliases.fsh` file** — do no
 - Choose the strength for what senders can actually provide: `required` only for a closed list that every sender can use. Tightening it after publication is a breaking change (`references/changements-incompatibles.md`).
 - Before creating a local CodeSystem or code, search the international terminologies (SNOMED CT, LOINC...) and the existing French terminologies.
 - A ValueSet or CodeSystem that no binding, ValueSet or ConceptMap uses is dead weight: bind it or remove it.
-- Naming conventions for the terminologies themselves (`TRE_`, `JDV_`, `ASS_`) and reference servers (SMT, IG Terminologies): see `fhir-france-implementer-en/references/terminologies.md` — do not duplicate these conventions here, this skill only covers FSH writing.
+- Reference servers for the terminologies themselves (SMT, IG Terminologies): see `fhir-france-implementer-en/references/terminologies.md` — not duplicated here, this skill only covers FSH writing.
 
 ## Never invent a canonical URL
 

@@ -35,7 +35,6 @@ Full details, naming conventions by artifact type, and authoritative source: `re
 - Before creating a local CodeSystem or code, search the international terminologies (SNOMED CT, LOINC...) and the existing French terminologies: a local code later replaced by a standard one is a breaking change for every sender.
 - **Never invent a canonical URL** (VS, CS, SD, ConceptMap, NamingSystem...): find it in the source (IG Terminologies, terminology.hl7.org, tx.fhir.org, SMT FTS (FHIR Terminology Service) for terminologies; FR Core, ANS IGs, packages2.fhir.org/xig for profiles and extensions), or derive it from `canonical` + `Id` for an artifact of the IG. If nothing exists, say so clearly to the person who made the request (details: `references/conventions-fsh.md`).
 - Default terminology binding: the main binding (extensible/required); reserve additional bindings for alternative ValueSets.
-- `TRE_`/`JDV_`/`ASS_` terminology naming conventions: see `fhir-france-implementer-en/references/terminologies.md` (not duplicated here).
 - **After any change to a `.fsh` file or `sushi-config.yaml`, run `sushi .` and fix all errors before committing or pushing.**
 
 Modelling mistakes that pass the build (restating the base, binding strength, references, examples, documentation, `ignoreWarnings.txt`) — details: `references/qualite-modelisation.md`. In short:

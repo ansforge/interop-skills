@@ -35,7 +35,6 @@ Détails complets, conventions de nommage par type d'artefact et source faisant 
 - Avant de créer un CodeSystem ou un code local, chercher dans les terminologies internationales (SNOMED CT, LOINC...) et les terminologies françaises existantes : un code local remplacé ensuite par un code standard est un changement incompatible pour tous les émetteurs.
 - **N'invente jamais d'URL canonique** (VS, CS, SD, ConceptMap, NamingSystem...) : la retrouver dans la source (IG Terminologies, terminology.hl7.org, tx.fhir.org, FTS (FHIR Terminology Service) du SMT pour les terminologies ; FR Core, IGs ANS, packages2.fhir.org/xig pour les profils et extensions), ou la déduire de `canonical` + `Id` pour un artefact de l'IG. Si rien n'existe, le dire clairement à la personne qui a fait la demande (détail : `references/conventions-fsh.md`).
 - Binding de terminologie par défaut : le binding principal (extensible/required) ; réserver les bindings additionnels aux ValueSets alternatifs.
-- Conventions `TRE_`/`JDV_`/`ASS_` pour les terminologies : voir `fhir-france-implementer/references/terminologies.md` (pas dupliqué ici).
 - **Après toute modification d'un `.fsh` ou de `sushi-config.yaml`, lancer `sushi .` et corriger toutes les erreurs avant de committer ou pousser.**
 
 Erreurs de modélisation qui passent le build (répétition de la base, force de binding, références, exemples, documentation, `ignoreWarnings.txt`) — détails : `references/qualite-modelisation.md`. En résumé :
