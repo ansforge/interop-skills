@@ -1,11 +1,11 @@
 ---
 name: fhir-france-ig-builder
-description: "Guide les auteurs/éditeurs d'Implementation Guide (IG) FHIR français dans la rédaction et la publication d'un IG — démarrer un nouvel IG à partir du repo modèle ANS, conventions FSH/SUSHI (nommage, alias, bindings), workflow Git/GitHub (branche + PR, template ANS), préparation d'une release (correspondance statut CI-SIS ↔ sushi-config.yaml/publication-request.json, change-log, milestones). Ne couvre pas la consommation de ressources FHIR déjà publiées (quelle version FHIR utiliser, quels IGs existent, terminologies, gouvernance CI-SIS) — voir le skill `fhir-france-implementer` pour ça. Utilise ce skill proactivement dès qu'un utilisateur rédige ou publie un IG FHIR français — crée un nouveau profil/extension/exemple FSH, configure un sushi-config.yaml, prépare une release, ou ouvre une PR sur un repo ansforge/Interop-Sante."
+description: "Guide les auteurs/éditeurs d'Implementation Guide (IG) FHIR français dans la rédaction et la publication d'un IG — démarrer un nouvel IG à partir du repo modèle ANS, conventions FSH/SUSHI (nommage, alias, bindings), workflow Git/GitHub (branche + PR, template ANS), préparation d'une release (correspondance statut CI-SIS ↔ sushi-config.yaml/publication-request.json, change-log, milestones). Ne couvre pas la consommation de ressources FHIR déjà publiées (quelle version FHIR utiliser, quels IGs existent, terminologies, gouvernance CI-SIS) — voir le skill `fhir-france-implementer` pour ça. Utilise ce skill proactivement dès qu'un utilisateur rédige ou publie un IG FHIR français — crée un nouveau profil/extension/exemple FSH, configure un sushi-config.yaml, prépare une release, ou ouvre une PR sur un repo d'IG des organisations GitHub `ansforge` ou `Interop-Sante`."
 ---
 
 # Rédiger et publier un IG FHIR français
 
-> **Dernière mise à jour du contenu : 2026-10-13**
+> **Dernière mise à jour du contenu : 2026-10-30**
 > Ce paysage évolue (nouvelles versions du repo modèle, évolutions du publisher, de SUSHI, des bonnes pratiques ANS). Vérifie systématiquement s'il existe des versions plus récentes des points ci-dessous avant de répondre avec certitude.
 
 **Doublon anglais synchronisé** : `fhir-france-ig-builder-en/SKILL.md` en est la traduction. Toute mise à jour de contenu ici doit être répercutée là-bas (et inversement).
@@ -32,8 +32,16 @@ Détails complets, conventions de nommage par type d'artefact et source faisant 
 - Commentaires FSH : `//`, jamais `#`.
 - Avant de créer un nouveau `Profile`, vérifier si un profil existant (FR Core, guide référentiel ANS...) couvre déjà le besoin et en hériter : voir le skill `fhir-france-implementer` et son fichier `references/catalogue-igs.md` (pas dupliqué ici).
 - Tous les alias dans un unique `aliases.fsh` — ne pas en définir ailleurs.
+- Avant de créer un CodeSystem ou un code local, chercher dans les terminologies internationales (SNOMED CT, LOINC...) et les terminologies françaises existantes : un code local remplacé ensuite par un code standard est un changement incompatible pour tous les émetteurs.
+- **N'invente jamais d'URL canonique** (VS, CS, SD, ConceptMap, NamingSystem...) : la retrouver dans la source (IG Terminologies, terminology.hl7.org, tx.fhir.org, FTS (FHIR Terminology Service) du SMT pour les terminologies ; FR Core, IGs ANS, packages2.fhir.org/xig pour les profils et extensions), ou la déduire de `canonical` + `Id` pour un artefact de l'IG. Si rien n'existe, le dire clairement à la personne qui a fait la demande (détail : `references/conventions-fsh.md`).
 - Binding de terminologie par défaut : le binding principal (extensible/required) ; réserver les bindings additionnels aux ValueSets alternatifs.
 - **Après toute modification d'un `.fsh` ou de `sushi-config.yaml`, lancer `sushi .` et corriger toutes les erreurs avant de committer ou pousser.**
+
+Erreurs de modélisation qui passent le build (répétition de la base, force de binding, références, exemples, documentation, `ignoreWarnings.txt`) — détails : `references/qualite-modelisation.md`. En résumé :
+
+- Contraindre les références au profil FR Core ou ANS de la cible quand il existe, pas à la ressource de base.
+- Chaque profil a un exemple qu'un clinicien reconnaîtrait, avec `meta.profile`.
+- Ne jamais modifier les scripts du publisher (`_genonce.*`, `_updatePublisher.*`), et justifier chaque ligne ajoutée à `ignoreWarnings.txt`.
 
 ## 3. Workflow Git/GitHub
 
@@ -41,6 +49,7 @@ Détails complets et template de PR ANS exact : `references/workflow-git-github.
 
 - Ne jamais éditer directement sur `main` : créer une branche dédiée + une PR pour chaque changement, sauf instruction contraire explicite.
 - Toujours confirmer avec l'utilisateur la branche cible et le dépôt exact avant toute opération Git (branching, push, PR).
+- Éviter les grosses PRs : viser 10 à 20 fichiers modifiés maximum, sinon découper en plusieurs PRs thématiques pour faciliter la relecture.
 - Avant de créer une PR sur un repo ANS, lire `.github/pull_request_template.md` du repo cible et lui donner la priorité s'il diffère du template standard reproduit dans `references/workflow-git-github.md`.
 - Après un push, attendre la fin du déploiement GitHub Pages avant de lire `qa.html`.
 
@@ -53,7 +62,16 @@ Tableau de correspondance statut CI-SIS ↔ champs de configuration, et étapes 
 - Chaque PR citée dans le change-log doit avoir la milestone de la version assignée.
 - Si un outil d'audit automatisé de ces étapes est disponible dans l'environnement, l'utiliser pour vérifier le travail plutôt que de tout revérifier manuellement.
 
-## 5. Sources et documentation de référence
+## 5. Modifier un artefact déjà publié
+
+Types de changements incompatibles, alternative compatible à chercher d'abord, et règles de transition : `references/changements-incompatibles.md`.
+
+- SUSHI et la QA de l'IG Publisher restent au vert sur la plupart des changements incompatibles : les vérifier à la rédaction et en revue.
+- Comparer avec le dernier tag publié, pas avec `main`. Un artefact absent de toute version publiée peut encore évoluer librement.
+- Ne jamais réutiliser un code publié avec un nouveau sens ni modifier son display : ajouter un nouveau code et retirer l'ancien.
+- Un changement incompatible maintenu a une entrée dédiée "Changements incompatibles" dans `change-log.md`, avec une table ancien -> nouveau.
+
+## 6. Sources et documentation de référence
 
 Liens vers la documentation FHIR IG Publisher, la grammaire FSH, le code source des outils (HAPI FHIR, IG Publisher, SUSHI) et les organisations GitHub de référence : `references/sources-documentation.md`.
 

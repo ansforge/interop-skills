@@ -24,19 +24,28 @@ claude plugin marketplace add ansforge/interop-skills
 claude plugin install fhir-france-implementer@interop-skills
 ```
 
+Pour rédiger ou publier un IG FHIR, installer aussi (ou à la place) le skill `fhir-france-ig-builder` :
+
+```
+claude plugin install fhir-france-ig-builder@interop-skills
+```
+
 Ou, dans une session Claude Code interactive :
 
 ```
 /plugin marketplace add ansforge/interop-skills
 /plugin install fhir-france-implementer@interop-skills
+/plugin install fhir-france-ig-builder@interop-skills
 ```
+
+Les versions anglaises s'installent de la même façon (`fhir-france-implementer-en`, `fhir-france-ig-builder-en`). Installer une seule langue par skill : la version française et la version anglaise sont des doublons.
 
 ### Installation manuelle (sans plugin)
 
-Clonez ou copiez le dossier `fhir-france-implementer/` dans votre répertoire de skills Claude Code :
+Clonez ou copiez le dossier du skill voulu (`fhir-france-implementer/` ou `fhir-france-ig-builder/`, ou leur version `-en`) dans votre répertoire de skills Claude Code :
 
-- Pour tous vos projets : `~/.claude/skills/fhir-france-implementer/`
-- Pour un projet donné : `<votre-projet>/.claude/skills/fhir-france-implementer/`
+- Pour tous vos projets : `~/.claude/skills/<nom-du-skill>/`
+- Pour un projet donné : `<votre-projet>/.claude/skills/<nom-du-skill>/`
 
 ## Contribuer
 

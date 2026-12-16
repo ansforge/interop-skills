@@ -1,7 +1,7 @@
 {
   "name": "fhir-france-implementer",
   "displayName": "FHIR France Implementer",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Panorama FHIR France pour développeurs qui produisent des ressources FHIR : version à utiliser, catalogue des IGs, terminologies, gouvernance CI-SIS",
   "author": {
     "name": "ANS - Agence du Numérique en Santé",

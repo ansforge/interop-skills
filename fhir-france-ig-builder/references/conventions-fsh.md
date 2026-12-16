@@ -31,11 +31,25 @@ Tous les alias FSH doivent être centralisés dans un **unique fichier `aliases.
 
 - Le binding principal (extensible ou required selon le cas) va dans le binding par défaut de l'élément.
 - Les bindings additionnels (`additional binding`) sont réservés aux ValueSets alternatifs — ne pas les utiliser comme binding par défaut.
+- Choisir la force selon ce que les émetteurs peuvent réellement fournir : `required` uniquement pour une liste fermée que tous les émetteurs peuvent utiliser. La renforcer après publication est un changement incompatible (`references/changements-incompatibles.md`).
+- Avant de créer un CodeSystem ou un code local, chercher dans les terminologies internationales (SNOMED CT, LOINC...) et les terminologies françaises existantes.
+- Un ValueSet ou un CodeSystem utilisé par aucun binding, ValueSet ou ConceptMap est inutile : le lier ou le supprimer.
 - Serveurs de référence des terminologies elles-mêmes (SMT, IG Terminologies) : voir `fhir-france-implementer/references/terminologies.md` — pas dupliqué ici, ce skill ne couvre que la rédaction FSH.
+
+## Ne jamais inventer une URL canonique
+
+Une URL canonique écrite de mémoire ou « plausible » ne résout pas, casse la validation et se propage chez les implémenteurs. Cela vaut pour **tout artefact** référencé : ValueSet (`VS`), CodeSystem (`CS`), StructureDefinition (`SD` : profil, extension, modèle logique), ConceptMap, NamingSystem, SearchParameter, CapabilityStatement, etc.
+
+- **Artefact d'un autre IG ou d'une autre source** : retrouver l'artefact existant et recopier son `url` exacte depuis la source.
+  - Terminologies (VS, CS, ConceptMap) : IG Terminologies <https://interop.esante.gouv.fr/terminologies/> ; registre HL7 international <https://terminology.hl7.org/en/> ; serveur de terminologie FHIR international <https://tx.fhir.org/> ; FTS (FHIR Terminology Service) du SMT <https://smt.esante.gouv.fr/fhir>.
+  - Profils et extensions (SD) : FR Core et les IGs ANS (voir `fhir-france-implementer/references/catalogue-igs.md`), extensions standard <https://hl7.org/fhir/extensions/>, <https://packages2.fhir.org/xig>. Ouvrir la page de l'artefact dans l'IG publié ou le package, ne pas déduire l'URL du nom du profil.
+- **Artefact de l'IG en cours** : ne pas l'écrire à la main, la déduire de `canonical` (`sushi-config.yaml`) et de l'`Id` (voir « Cohérence avec `sushi-config.yaml` »).
+- **Si l'artefact n'est pas trouvé, le dire clairement à la personne qui a formulé la demande** : lister les sources consultées, indiquer que rien n'a été trouvé, et lui laisser le choix (autre artefact, création dans l'IG sous son propre canonical, ou code local pour une terminologie). Ne pas inventer une URL pour combler le vide, ni créer un artefact en silence.
 
 ## Cohérence avec `sushi-config.yaml`
 
 - Les URLs canoniques utilisées dans les fichiers FSH doivent correspondre à la valeur `canonical` de `sushi-config.yaml`.
+- Ne pas écrire `^url` à la main sur un Profile, une Extension ou un modèle Logical : SUSHI le déduit de `canonical` et de l'`Id`, et une valeur écrite à la main diverge dès que l'un des deux change. Ne renseigner `^url` que pour un artefact qui relève délibérément d'un autre canonical, comme une terminologie publiée sur un serveur de terminologies.
 - Le `publisher` déclaré dans les `CapabilityStatement` doit correspondre au `publisher` de `sushi-config.yaml`.
 
 ## Obligation de build
@@ -48,4 +62,8 @@ Tous les alias FSH doivent être centralisés dans un **unique fichier `aliases.
 - [ ] Nommage (nom FSH, `Id`, suffixe de fichier) conforme au tableau ci-dessus pour chaque artefact.
 - [ ] Tous les alias sont dans `aliases.fsh`, aucun ailleurs.
 - [ ] Pas de placeholder résiduel (`xxx`, `TODO`, `TBD`, `FIXME`, `à compléter`, `<insérer`, `placeholder`).
+- [ ] Aucun `^url` écrit à la main, sauf pour les artefacts qui relèvent délibérément d'un autre canonical.
+- [ ] Chaque nouveau ValueSet et CodeSystem est utilisé par un binding, un ValueSet ou un ConceptMap.
+- [ ] Chaque URL canonique référencée (VS, CS, SD, ConceptMap...) a été retrouvée dans une source ou déduite de `canonical` + `Id`, aucune n'est inventée ; en cas d'absence, la personne qui a fait la demande en a été informée.
+- [ ] Chaque modification d'un artefact déjà publié a été vérifiée avec `references/changements-incompatibles.md`.
 - [ ] `sushi .` s'exécute sans erreur.

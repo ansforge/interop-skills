@@ -26,17 +26,9 @@ This skill is aimed at **developers who implement or produce FHIR resources** in
 2. **R4 vs R5/R6 decision** — confirmed and sourced (see section 1 below and `references/versions-fhir.md`). The signal to watch is the EHDS's position, not a standalone ANS R6 consultation.
 3. **NOS terminology version** — <https://interop.esante.gouv.fr/terminologies>
 
-## Refresh checklist
+## Periodic review and areas of uncertainty
 
-To run during a periodic review of this skill — not on every user question, which would defeat the purpose of the skill (answering quickly without systematic web research):
-
-- [ ] Compare <https://interop.esante.gouv.fr/ig/fhir/> (or the machine-readable feed <https://interop.esante.gouv.fr/ig/fhir/package-feed.xml>) against `references/catalogue-igs.md`
-- [ ] Check the latest tag of `Interop-Sante/hl7.fhir.fr.core`
-- [ ] Check whether the EHDS has changed its position on the FHIR version to use (currently R4) — this is the signal that matters, not standalone monitoring of an ANS R6 consultation
-- [ ] Check the NOS version number
-- [ ] Check whether a French FHIR IG has since been created for the "hospital discharge letter" or "medical imaging report" (2 of the 6 EHDS documents, not yet created as of the last update) — verify precisely for the targeted use case (e.g. the EHDS use case), as a similarly named IG may already exist without covering this particular scope
-- [ ] Revisit the "Known areas of uncertainty" section below and try to resolve each point
-- [ ] Update the date at the top of this file once the check is done, even if nothing changed — this tells a future reader the content remains reliable
+The refresh checklist, known areas of uncertainty and update procedure are in `references/maintenance.md` (for maintainers). If a question directly touches a point listed there as uncertain, flag it as unconfirmed.
 
 ## 1. Which FHIR version to use in France
 
@@ -84,18 +76,6 @@ Before considering a FHIR resource (example, test instance, data produced by an 
   `java -jar validator_cli.jar <resource.json> -ig <package>#<version> -profile <profile-url>`
   Docs: <https://confluence.hl7.org/display/FHIR/Using+the+FHIR+Validator>
 
-## 6. Known areas of uncertainty (to verify, not established facts)
-
-This list is for whoever updates this skill (periodic review), not for every single use: to answer a FHIR question, you can rely on this skill's content as-is, but flag these specific points as unconfirmed if the question touches them directly.
-
-No major factual uncertainty is known as of the last update (previously open points — the R4/R5 decision, the VSM trajectory, the oncology IG, the EHDS documents — have been resolved and sourced). There remain **routine** verification TODOs (not factual doubts) in each reference file — e.g. native-FHIR-vs-CDA status of `interop-ig-document-cr-bio` (`catalogue-igs.md`), the exact NOS version number (`terminologies.md`): to recheck during the periodic review, see the checklist at the top of this file. If you identify a genuine factual uncertainty while answering a question, add it here rather than leaving it undocumented.
-
-## 7. How to update this skill
-
-Follow the refresh checklist at the top of this file. Even if nothing has changed, update the date at the top: this tells a future reader (human or agent) that the content was recently verified and remains reliable as-is.
-
-Remember to mirror any content change in the synchronized French twin, `fhir-france-implementer/SKILL.md` (and conversely, bring over any change made there).
-
-## 8. Feedback on specs
+## 6. Feedback on specs
 
 If a spec referenced here has a problem (ambiguity, implementation question, improvement suggestion), feedback is very welcome via the **GitHub issues of the relevant repo** (e.g. `github.com/ansforge/<repo>/issues` or `github.com/Interop-Sante/<repo>/issues`) — encourage the user to use them rather than silently working around the spec: that's what moves the ecosystem forward.
